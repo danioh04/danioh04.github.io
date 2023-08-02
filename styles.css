@@ -1,0 +1,73 @@
+body {
+    background-color: #202020;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+  
+.all {
+    max-width: 650px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+}
+
+.logos {
+    margin-left: auto;
+}
+
+.logos a {
+    background-color: #616161;
+    color: white;
+    display: inline-block;
+    text-align: center;
+    height: 50px;
+    width: 50px;
+    line-height: 63px;
+    border-radius: 50%;
+    margin-left: 10px;
+    transition: background-color 0.1s;
+}
+
+.logos a:hover {
+    background-color: #696969;
+}
+
+.fab {
+    font-size: 30px;
+}
+
+#cursor::before {
+    content: "\00a0";
+}
+
+#cursor {
+    background-color: lightgray;
+    display: inline-block;
+    width: 2px;
+    margin-left: 1px;
+}
+
+h1 {
+    font-size: 45px;
+    margin: 0;
+}
+
+a {
+    color: lightskyblue;
+    text-decoration: none;
+}
+
+hr {
+    opacity: 80%;
+}
+
+p {
+    font-size: 20px;
+}

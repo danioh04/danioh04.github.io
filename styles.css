@@ -6,6 +6,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
 }
 
@@ -25,11 +26,11 @@ body {
 .logos a {
     background-color: #616161;
     color: white;
-    display: inline-block;
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     height: 50px;
     width: 50px;
-    line-height: 63px;
     border-radius: 50%;
     margin-left: 10px;
     transition: background-color 0.1s;
@@ -39,19 +40,19 @@ body {
     background-color: #696969;
 }
 
-.fab {
-    font-size: 30px;
-}
-
-#cursor::before {
-    content: "\00a0";
+.logos svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
 }
 
 #cursor {
     background-color: lightgray;
     display: inline-block;
     width: 2px;
-    margin-left: 1px;
+    height: 1em;
+    vertical-align: -0.1em;
+    margin-left: 2px;
 }
 
 h1 {
@@ -65,7 +66,7 @@ a {
 }
 
 hr {
-    opacity: 80%;
+    opacity: 0.8;
 }
 
 p {
@@ -76,4 +77,4 @@ p {
     body {
         padding: 0 20px;
     }
-}
+}

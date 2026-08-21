@@ -1,10 +1,11 @@
 const myName = "Daniel Oh";
+const nameElement = document.getElementById("name");
 const cursor = document.getElementById("cursor");
-let letters = -1;
+let letters = 0;
 
 const typewriter = () => {
     if (letters < myName.length) {
-        document.getElementById("name").innerHTML += myName.charAt(letters);
+        nameElement.textContent += myName.charAt(letters);
         letters++;
         setTimeout(typewriter, 150);
     } else {
@@ -14,4 +15,4 @@ const typewriter = () => {
     }
 };
 
-typewriter();
+typewriter();

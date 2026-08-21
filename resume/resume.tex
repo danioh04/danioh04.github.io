@@ -1,40 +1,39 @@
 \documentclass[letterpaper,11pt]{article}
-\usepackage{latexsym}
+
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
 \usepackage{tabularx}
 \input{glyphtounicode}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Adjust margins
 \addtolength{\oddsidemargin}{-0.5in}
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
 \addtolength{\topmargin}{-.5in}
 \addtolength{\textheight}{1.0in}
+
 \urlstyle{same}
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
+
+% Section formatting
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Ensure PDF is machine-readable for ATS
 \pdfgentounicode=1
 
+% Custom commands
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+  \item\small{#1 \vspace{-2pt}}
 }
+
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
@@ -42,35 +41,23 @@
       \textit{\small#3} & \textit{\small #4} \\
     \end{tabular*}\vspace{-7pt}
 }
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
+
 \newcommand{\resumeProjectHeading}[2]{
-    \item
+  \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
     \end{tabular*}\vspace{-7pt}
 }
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-\newcommand{\education}[5]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-      #5 \\
-    \end{tabular*}\vspace{-7pt}
-}
 
 \begin{document}
 
+%----------HEADING----------
 \begin{center}
     \textbf{\Huge \scshape Daniel Oh} \\ \vspace{1pt}
     \small (404) 520-3184 $|$ \href{mailto:doh@gatech.edu}{\underline{doh@gatech.edu}} $|$ 
@@ -78,47 +65,55 @@
     \href{https://danioh04.github.io}{\underline{danioh04.github.io/}}
 \end{center}
 
+%-----------EDUCATION-----------
 \section{Education}
   \resumeSubHeadingListStart
-    \education
-      {Georgia Institute of Technology}{Atlanta, GA}
-      {B.S. in Computer Science, GPA: 3.50}{August 2026}
-      {Concentrations: Artificial Intelligence \& Information Internetworks}
+    \vspace{-2pt}\item
+      \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{Georgia Institute of Technology} & Atlanta, GA \\
+        \textit{\small B.S. in Computer Science, GPA: 3.50} & \textit{\small August 2026} \\
+        \multicolumn{2}{l}{\small Concentrations: Artificial Intelligence \& Information Internetworks} \\
+      \end{tabular*}\vspace{-7pt}
   \resumeSubHeadingListEnd
 
+%-----------PROJECTS-----------
 \section{Projects}
-    \resumeSubHeadingListStart
-      \resumeProjectHeading
-          {\textbf{GraphAtlas} $|$ \emph{Python, Docker, Kafka, LlamaIndex, Neo4j, Qdrant, Streamlit, RAGAS}}{June 2026 \textbf{--} August 2026}
-          \resumeItemListStart
-            \resumeItem{Designed a hybrid GraphRAG pipeline containerizing Neo4j, Qdrant, and Apache Kafka via Docker to enable relationship-aware semantic search and multi-hop reasoning across fragmented Jira, Slack, and Confluence data}
-            \resumeItem{Built an event-driven data ingestion pipeline using Kafka to parse and standardize structured CSV tables, threaded Slack JSON exports, and Markdown documentation into metadata-enriched chunks}
-            \resumeItem{Automated knowledge graph construction using Groq-hosted Llama 3.3 70B, enforcing a 4-entity, 5-relation ontology schema to eliminate graph drift and hallucination}
-            \resumeItem{Developed an interactive Streamlit UI with real-time source node attribution and benchmarked retrieval performance across 4 RAGAS metrics, achieving 100\% Faithfulness and Context Recall on enterprise test queries}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{ProspectLens} $|$ \emph{Python, FastAPI, SQLAlchemy, XGBoost, Pytest, Redis, Celery}}{January 2026 \textbf{--} April 2026}
-          \resumeItemListStart
-            \resumeItem{Architected an end-to-end FastAPI ML platform to predict collegiate prospects’ NBA career outcomes and ceiling/floor probabilities, ingesting 19 NCAA seasons and engineering 36 translation features}
-            \resumeItem{Trained a 7-tier multi-class XGBoost classifier on historical career peaks, achieving 77.7\% test accuracy and 0.67 log loss in backtesting while classifying outcome distributions into 8 probability curve archetypes}
-            \resumeItem{Built a player development simulator and SHAP explainer to identify swing skills and quantify star upside gains}
-            \resumeItem{Integrated Redis caching and a k-NN cosine similarity engine indexing 500+ historical player profiles, achieving sub-100ms ML inference and sub-millisecond cache retrieval across all prospect queries and player comparisons}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{RealtyCast} $|$ \emph{Python, Pandas, NumPy, Scikit-learn, XGBoost, Matplotlib, Seaborn}}{February 2024 \textbf{--} April 2024}
-          \resumeItemListStart
-            \resumeItem{Implemented Ridge, Random Forest, and XGBoost models to predict 49k+ Atlanta home prices over 10 years, achieving an 89\% $R^2$ score and cutting baseline RMSE by 34\% down to \$61,121 ($\sim$14\% NRMSE)}
-            \resumeItem{Derived 85 polynomial interaction and temporal decay features including property age, years since last sale, and listing seasonality, while imputing missing values and filtering 1.5x IQR outliers to eliminate distribution skew}
-            \resumeItem{Conducted 10-fold cross-validation across 100 alpha regularization values via GridSearchCV to prevent overfitting, leveraging tree feature importances to isolate key geographic and structural valuation drivers}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{RuneCrawl} $|$ \emph{Java, Android SDK, Agile, JUnit, MVVM, Design Patterns}}{September 2023 \textbf{--} November 2023}
-          \resumeItemListStart
-            \resumeItem{Engineered a 2D Android dungeon crawler in Java utilizing MVVM architecture and Factory, Observer, Strategy, and Decorator patterns for dynamic enemy generation, player movement, and real-time state sync}
-            \resumeItem{Led 3 Agile sprints as Scrum Master and authored 50+ JUnit test cases, maintaining a 100\% pass rate}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+        {\textbf{GraphAtlas} $|$ \emph{Python, Docker, Kafka, LlamaIndex, Neo4j, Qdrant, Streamlit, RAGAS}}{June 2026 \textbf{--} August 2026}
+        \resumeItemListStart
+          \resumeItem{Designed a hybrid GraphRAG pipeline containerizing Neo4j, Qdrant, and Apache Kafka via Docker to enable relationship-aware semantic search and multi-hop reasoning across fragmented Jira, Slack, and Confluence data}
+          \resumeItem{Built an event-driven data ingestion pipeline using Kafka to parse and standardize structured CSV tables, threaded Slack JSON exports, and Markdown documentation into metadata-enriched chunks}
+          \resumeItem{Automated knowledge graph construction using Groq-hosted Llama 3.3 70B, enforcing a 4-entity, 5-relation ontology schema to eliminate graph drift and hallucination}
+          \resumeItem{Developed an interactive Streamlit UI with real-time source node attribution and benchmarked retrieval performance across 4 RAGAS metrics, achieving 100\% Faithfulness and Context Recall on enterprise test queries}
+        \resumeItemListEnd
 
+    \resumeProjectHeading
+        {\textbf{ProspectLens} $|$ \emph{Python, FastAPI, SQLAlchemy, XGBoost, Pytest, Redis, Celery}}{January 2026 \textbf{--} April 2026}
+        \resumeItemListStart
+          \resumeItem{Architected an end-to-end FastAPI ML platform to predict collegiate prospects’ NBA career outcomes and ceiling/floor probabilities, ingesting 19 NCAA seasons and engineering 36 translation features}
+          \resumeItem{Trained a 7-tier multi-class XGBoost classifier on historical career peaks, achieving 77.7\% test accuracy and 0.67 log loss in backtesting while classifying outcome distributions into 8 probability curve archetypes}
+          \resumeItem{Built a player development simulator and SHAP explainer to identify swing skills and quantify star upside gains}
+          \resumeItem{Integrated Redis caching and a k-NN cosine similarity engine indexing 500+ historical player profiles, achieving sub-100ms ML inference and sub-millisecond cache retrieval across all prospect queries and player comparisons}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\textbf{RealtyCast} $|$ \emph{Python, Pandas, NumPy, Scikit-learn, XGBoost, Matplotlib, Seaborn}}{February 2024 \textbf{--} April 2024}
+        \resumeItemListStart
+          \resumeItem{Implemented Ridge, Random Forest, and XGBoost models to predict 49k+ Atlanta home prices over 10 years, achieving an 89\% $R^2$ score and cutting baseline RMSE by 34\% down to \$61,121 ($\sim$14\% NRMSE)}
+          \resumeItem{Derived 85 polynomial interaction and temporal decay features including property age, years since last sale, and listing seasonality, while imputing missing values and filtering 1.5x IQR outliers to eliminate distribution skew}
+          \resumeItem{Conducted 10-fold cross-validation across 100 alpha regularization values via GridSearchCV to prevent overfitting, leveraging tree feature importances to isolate key geographic and structural valuation drivers}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\textbf{RuneCrawl} $|$ \emph{Java, Android SDK, Agile, JUnit, MVVM, Design Patterns}}{September 2023 \textbf{--} November 2023}
+        \resumeItemListStart
+          \resumeItem{Engineered a 2D Android dungeon crawler in Java utilizing MVVM architecture and Factory, Observer, Strategy, and Decorator patterns for dynamic enemy generation, player movement, and real-time state sync}
+          \resumeItem{Led 3 Agile sprints as Scrum Master and authored 50+ JUnit test cases, maintaining a 100\% pass rate}
+        \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
     \resumeSubheading
@@ -128,22 +123,25 @@
         \resumeItem{Designed algorithmic CS benchmarks and multi-turn adversarial prompts with mutated boundary constraints in Python, deliberately inducing reasoning failures and hallucinations in $\sim$80\% of LLM evaluations}
         \resumeItem{Authored verified reference solutions and step-by-step chain-of-thought explanations in Python and Java to generate high-quality ground-truth training datasets for SFT and RLHF model alignment}
       \resumeItemListEnd
+
     \resumeSubheading
       {IBM Accelerate Program}{June 2023 \textbf{--} July 2023}
       {IBM}{Remote}
       \resumeItemListStart
         \resumeItem{Built a serverless Python backend connecting IBM Db2 to Watson Assistant via an OpenAPI extension, automating authenticated customer service workflows and user database queries for 3 client use cases}
         \resumeItem{Deployed the chatbot to Slack and WhatsApp using Watson integrations and Twilio Messaging API}
-    \resumeItemListEnd
+      \resumeItemListEnd
   \resumeSubHeadingListEnd
 
+%-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, Java, SQL} \\
-     \textbf{Frameworks \& Libraries}{: FastAPI, Scikit-learn, LlamaIndex, SQLAlchemy, Celery, Pandas, NumPy, Pytest, JUnit} \\
-     \textbf{Developer Tools}{: Docker, Apache Kafka, Neo4j, Qdrant, Redis, Git} \\
+      \textbf{Languages}: Python, Java, SQL \\
+      \textbf{Frameworks \& Libraries}: FastAPI, Scikit-learn, LlamaIndex, SQLAlchemy, Celery, Pandas, NumPy, Pytest, JUnit \\
+      \textbf{Developer Tools}: Docker, Apache Kafka, Neo4j, Qdrant, Redis, Git
     }}
  \end{itemize}
 
 \end{document}
+
